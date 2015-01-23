@@ -20,18 +20,18 @@ The documentation says:
 > digit will match that of the generic equivalent, unless the brand does
 > not have a generic equivalent in which case A0 will be used .
 
-But the converse isn't true: if 14+15 = 12+13 that doesn't mean the presentation is generic. Example - Zocor is branded simvastatin, but the code for Zocor has 14+15=12+13 here:
+But the converse isn't true: if 14+15 = 12+13 that doesn't mean the presentation is generic. Example - Zocor is branded simvastatin, but the code for Zocor has 14+15=12+13="AA" here:
 
     0212000Y0BBAAAA Zocor_Tab 10mg
     0212000Y0AAAAAA Simvastatin_Tab 10mg
 
-I think that codes in position 10+11 are AA for generic, and not-AA for branded. To get the equivalent generic for a branded medicine, replace 10+11 with AA, and replace 12+13 with 14+15.
+I think that codes in position 10+11 are AA for generic, otherwise its branded. To get the equivalent generic for a branded medicine, replace 10+11 with AA, and replace 12+13 with 14+15.
 
 So for this preparation of Zocor:
 
     0212000Y0BBADAH Zocor_Tab 80mg
 
-You do `0212000Y0 + AA + AHAH` = `0212000Y0AAAHAH`, which is:
+Here 14+15 is AH, so replace 10+11 with AA and 12+13 with AH: `0212000Y0 + AA + AHAH` to give `0212000Y0AAAHAH`, which is:
 
     0212000Y0AAAHAH Simvastatin_Tab 80mg
 
