@@ -56,7 +56,7 @@ Any database of individual prescriptions only needs to store the `bnfcode`, and 
     3  |0401020K0AAAJAJ|Diazepam_Tab 10m|0401020K0|1      |AJ  |0401020K0AAAJAJ
     4  |0407020B0AAADAD|Buprenorphine_Ta|0407020B0|1      |AD  |0407020B0AAADAD
 
-== Finding generics from branded
+## Finding generics from branded
 
 The following SQL will take a lookup table as above and produce a table of branded preparations with matching generics, with the generic field empty if no generic exists:
 
