@@ -3,11 +3,12 @@
 Each month the new data is released from HSCIC and can be found listed via the 
 [search catalogue](http://www.hscic.gov.uk/searchcatalogue?q=title:GP+Practice+Prescribing+Data&area=&size=10&sort=Relevance).
 
-Each month contains a gzipped archive which extracts to three files:
+Each month contains a gzipped archive which extracts to three files (which annoyingly may
+have spaces in the filename, or plus signs, and can be either upper or lower case).
 
- * The GP Addresses file, eg: T201312ADDR+BNFT.CSV
- * The Chemical name file, eg: T201312CHEM+SUBS.CSV
- * The Prescriptions file, eg: T201312PDPI+BNFT.CSV
+ * The GP Addresses file, eg: `T201312ADDR BNFT.CSV`
+ * The Chemical name file, eg: `T201312CHEM SUBS.CSV`
+ * The Prescriptions file, eg: `T201312PDPI BNFT.CSV`
 
 An update procedure (probably a python script) would do this:
 
