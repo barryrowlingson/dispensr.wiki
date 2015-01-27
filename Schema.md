@@ -1,6 +1,6 @@
 ## Database Schema
 
-To save lots of related table lookups, a lot of information from the associated CSV
+To save lots of related table lookups, some information from the associated CSV
 files should be merged into the monthly prescription files before storing in the 
 database.
 
@@ -19,5 +19,7 @@ database.
  *  `act_cost` : copied from CSV
  *  `quantity` : copied from CSV
  *  `period` : copied from CSV
- *  `lat` : got from `practice` code
- *  `long` : got from `practice` code
+ *  `xgrid` : got from `practice` code via lookup
+ *  `ygrid` : got from `practice` code via lookup
+ *  `postcode` : got from practice code via lookup
+
