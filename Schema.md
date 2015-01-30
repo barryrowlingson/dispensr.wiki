@@ -25,3 +25,9 @@ database.
  *  `ygrid` : got from `practice` code via lookup
  *  `postcode` : got from practice code via lookup
 
+## Advanced Schema
+
+If [PostGIS](http://postgis.net/) is installed on the server then the location code should be stored 
+in a geometry column as points in the Ordnance Survey Grid system (SRID number 27700).
+
+
