@@ -19,6 +19,8 @@ database.
  *  `act_cost` : copied from CSV
  *  `quantity` : copied from CSV
  *  `period` : copied from CSV
+ *  `year` : numeric, derived from `period` in CSV
+ *  `month` : numeric, derived from `period` in CSV
  *  `xgrid` : got from `practice` code via lookup
  *  `ygrid` : got from `practice` code via lookup
  *  `postcode` : got from practice code via lookup

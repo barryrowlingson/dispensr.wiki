@@ -36,3 +36,7 @@ python prescriptions.py T201406PDPI\ BNFT.CSV T201406ADDR\ BNFT.CSV pcxy.csv T20
 takes about a minute or two to run, and generates a 1.7Gb file from the 1.4Gb PDPI file because of the extra fields.
 
 Next append `T201406P.CSV` into the database file, then delete it.
+
+It should be possible to use `psycopg` to write the data directly into the database without having to go
+via a temporary CSV file. This may or may not be more efficient...
+
