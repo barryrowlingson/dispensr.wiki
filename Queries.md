@@ -8,11 +8,13 @@ should be able to construct.
 Subsetting of the data needs to be done by some aspect of the 
 BND code, the coordinates, the month, and the year
 
-### Examples
+### Example clauses
 
  * `bnf_code LIKE '0205051%'`
- * `bnf_code LIKE '0205%' AND generic
+ * `bnf_code LIKE '0205%' AND generic`
  * `xgrid > 303285.00 AND xgrid < 356629.0 AND ygrid > 477047.00 AND ygrid < 541491.60`
+ * `year = 2014`
+ * `month < 4 AND month >10`
 
 
 ## Grouping
