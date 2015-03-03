@@ -16,11 +16,16 @@ BND code, the coordinates, the month, and the year
  * `year = 2014`
  * `month < 4 AND month >10`
 
-
 ## Grouping
 
 Grouping of the returned set should be doable by some aspect
 of the code, year, month, generic, and GP practice
+
+### Example clauses
+
+ * `GROUP BY prac_code`
+ * `GROUP_BY prac_code, month`
+ * `GROUP_BY month`
 
 ## Aggregation
 
