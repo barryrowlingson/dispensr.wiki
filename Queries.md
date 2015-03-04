@@ -41,24 +41,78 @@ and the items variable.
 ```
 SELECT SUM(items), SUM(nic), SUM(act_cost), year
    FROM "Prescribing Data".prescdata
-   WHERE bnf_code LIKE "020601%"
+   WHERE bnf_code LIKE '020601%'
    GROUP BY year
 ```
+
+This takes about one minute of time to run and returns
+two lines:
+
+```
+1187560;8382603.58;7782510.74;2013
+6419562;37982783.13;35348035.36;2014
+```
+
+### Total spending on nitrates per month
+
+Similar to above, but include month and year. This query
+also has names for the aggregate values.
+
+```
+SELECT SUM(items) as total_items, SUM(nic) as total_nic, 
+       SUM(act_cost) as total_cost, year, month
+   FROM "Prescribing Data".prescdata
+   WHERE bnf_code LIKE '020601%'
+   GROUP BY year, month
+```
+
+Again this takes about a minute to run.
 
 ### Annual total spending on nitrates per GP
 
 ```
 SELECT SUM(items), SUM(nic), SUM(act_cost), prac_code, year
    FROM "Prescribing Data".prescdata
-   WHERE bnf_code LIKE "020601%"
+   WHERE bnf_code LIKE '020601%'
    GROUP BY prac_code, year
 ```
+This takes about a minute to run and returns 17,000 rows.
 
 ### Total spending on nitrates broken down by specific drug
 
 ``` 
 SELECT SUM(items), SUM(nic), SUM(act_cost), bnf_code, year
    FROM "Prescribing Data".prescdata
-   WHERE bnf_code LIKE "020601%"
+   WHERE bnf_code LIKE '020601%'
    GROUP BY bnf_code, year
 ```
+
+This returns 209 rows in one minute.
+
+### Further broken down by generic status
+
+We can repeat that query but add the generic status. This
+doesn't add to the time, and returns the same number of rows:
+
+SELECT SUM(items), SUM(nic), SUM(act_cost), bnf_code, year
+   FROM "Prescribing Data".prescdata
+   WHERE bnf_code LIKE '020601%'
+   GROUP BY bnf_code, year
+
+### Returning codes and names
+
+User might want to return names and codes for a query. For
+example, all nitrates by year, including the name and code in
+the returned data.
+
+```
+SELECT SUM(items), SUM(nic), SUM(act_cost), bnf_code, bnf_name, year
+   FROM "Prescribing Data".prescdata
+   WHERE bnf_code LIKE '020601%'
+   GROUP BY bnf_code, bnf_name, year
+```
+
+This takes 145s (over twice the time for the query without `bnf_name`) and 
+returns 210 rows (compared to 209) because there is a case where the same `bnf_code` has
+had more than one `bnf_name` set.
+
