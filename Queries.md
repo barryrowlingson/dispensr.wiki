@@ -94,10 +94,12 @@ This returns 209 rows in one minute.
 We can repeat that query but add the generic status. This
 doesn't add to the time, and returns the same number of rows:
 
+```
 SELECT SUM(items), SUM(nic), SUM(act_cost), bnf_code, year
    FROM "Prescribing Data".prescdata
    WHERE bnf_code LIKE '020601%'
    GROUP BY bnf_code, year
+```
 
 ### Returning codes and names
 
@@ -116,3 +118,32 @@ This takes 145s (over twice the time for the query without `bnf_name`) and
 returns 210 rows (compared to 209) because there is a case where the same `bnf_code` has
 had more than one `bnf_name` set.
 
+### Geographic range
+
+Easiest search is within a bounding box. For example, the following is roughly
+the box of the Lake District, and takes a minute to run:
+
+```
+SELECT SUM(items), SUM(nic), SUM(act_cost), prac_code, year
+   FROM "Prescribing Data".prescdata
+   WHERE bnf_code LIKE '020601%'
+   AND xgrid > 303285.00 AND xgrid < 356629.0 AND ygrid > 477047.00 AND ygrid < 541491.60
+   GROUP BY prac_code, year
+```
+
+This returns 62 rows in 70 seconds.
+
+
+If we also want to return the coordinates rather than have to look them up via the
+practice code, we can run this:
+
+```
+SELECT SUM(items), SUM(nic), SUM(act_cost), prac_code, year, xgrid, ygrid
+   FROM "Prescribing Data".prescdata
+   WHERE bnf_code LIKE '020601%'
+   AND xgrid > 303285.00 AND xgrid < 356629.0 AND ygrid > 477047.00 AND ygrid < 541491.60
+   GROUP BY prac_code, year, xgrid, ygrid
+```
+
+This returns 63 rows in about one minute, which shows there must be a practice with mulitple 
+grid reference records (seems to be `A82053`).
